@@ -157,8 +157,10 @@ section.s{padding:80px 0 0}
 .none{color:var(--soft);padding:24px 0}
 
 /* stack */
-.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stack{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .stack div{background:var(--panel);padding:24px 20px}
+.stack a{background:var(--panel);padding:24px 20px;text-decoration:none;transition:background .2s,box-shadow .2s}
+.stack a:hover,.stack a:focus-visible{background:var(--raise);box-shadow:inset 0 0 0 2px var(--neon)}
 .stack h3{margin:0 0 6px;font:700 17px var(--display);letter-spacing:-.01em}
 .stack p{margin:0;color:var(--soft);font-size:15px}
 .stack .ic{display:flex;margin-bottom:16px}
@@ -267,9 +269,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   </section>
 
   <div class="wrap facts" aria-label="Flondy in Zahlen">
-    <div><strong id="f-play">10</strong><span data-i18n="factPlay">Apps bei Google Play</span></div>
-    <div><strong id="f-ios">3</strong><span data-i18n="factIos">Apps im App Store</span></div>
-    <div><strong id="f-dev">3</strong><span data-i18n="factDev">Neue Apps in Arbeit</span></div>
+    <div><strong id="f-play">30</strong><span data-i18n="factPlay">Apps bei Google Play</span></div>
+    <div><strong id="f-ios">5</strong><span data-i18n="factIos">Apps im App Store</span></div>
+    <div><strong id="f-dev">2</strong><span data-i18n="factDev">Neue Apps in Arbeit</span></div>
     <div><strong>2014</strong><span data-i18n="factYear">erste Apps</span></div>
   </div>
 
@@ -287,10 +289,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   <section class="s wrap" id="technik" aria-labelledby="h-t">
     <div class="s-h"><div><h2 id="h-t" data-i18n="techTitle">Technik</h2><p data-i18n="techText">Für jede Plattform das passende Werkzeug – nativ, wo es zählt.</p></div></div>
     <div class="stack">
-      <div><span class="ic" data-ic="app-vault,check-your-love,medtracker-pro"></span><h3>Android</h3><p data-i18n="techAndroid">Kotlin und Jetpack Compose mit Material 3 für die Apps.</p></div>
-      <div><span class="ic" data-ic="gx-launcher,alltags-kompass,sound-wave"></span><h3>Windows</h3><p data-i18n="techWin">Desktop-Apps mit Electron und Compose Desktop, Setup und Portable.</p></div>
-      <div><span class="ic" data-ic="drop-it,wembi,metro-dash,basketball-pro"></span><h3 data-i18n="techGamesH">Spiele</h3><p data-i18n="techGames">Unity für Android, iPhone und Windows aus einem Projekt.</p></div>
-      <div><span class="ic" data-ic="lumina-ai,lingo,music"></span><h3>Web</h3><p data-i18n="techWeb">Web-Apps und Landingpages, gehostet auf GitHub Pages und Vercel.</p></div>
+      <a href="https://flondy.github.io/app-store/?platform=android"><span class="ic" data-ic="app-vault,check-your-love,medtracker-pro"></span><h3>Android</h3><p data-i18n="techAndroid">Kotlin und Jetpack Compose mit Material 3 für die Apps.</p></a>
+      <a href="https://flondy.github.io/app-store/?platform=windows"><span class="ic" data-ic="lingo,live-wallpaper-studio,snap-chronik"></span><h3>Windows</h3><p data-i18n="techWin">Apps für Windows, verfügbar im Microsoft Store.</p></a>
+      <a href="https://flondy.github.io/app-store/?platform=games"><span class="ic" data-ic="drop-it,wembi,metro-dash,basketball-pro"></span><h3 data-i18n="techGamesH">Spiele</h3><p data-i18n="techGames">Unity für Android, iPhone und Windows aus einem Projekt.</p></a>
+      <a href="https://flondy.github.io/app-store/?platform=web"><span class="ic" data-ic="lingo,music"></span><h3>Web</h3><p data-i18n="techWeb">Web-Apps und Landingpages, gehostet auf GitHub Pages und Vercel.</p></a>
+      <a href="https://flondy.github.io/app-store/?platform=apple"><span class="ic" data-ic="check-your-love,app-vault,medtracker-pro"></span><h3 data-i18n="techAppleH">Apple-Geräte</h3><p data-i18n="techApple">Apps für iPhone und iPad im Apple App Store.</p></a>
     </div>
   </section>
 
@@ -356,9 +359,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
       prev:'Vorherige Seite',next:'Nächste Seite',phone:'Alle Flondy-Apps als Startbildschirm',page:'Seite',swipe:'Wischen oder Pfeile nutzen',
       factPlay:'Apps bei Google Play',factIos:'Apps im App Store',factDev:'Neue Apps in Arbeit',factYear:'erste Apps',
       projTitle:'Projekte',projText:'Jede App mit direktem Link in den Store, zur eigenen Website oder in den Browser.',search:'Suchen …',viewList:'Liste',viewGrid:'Kacheln',none:'Keine App passt zur Suche.',
-      fAll:'Alle',fLive:'Live',fGame:'Spiele',fApp:'Apps',fWeb:'Web',fDev:'Demnächst',
+      fAll:'Alle',fLive:'Live',fAndroid:'Android',fWindows:'Windows',fGame:'Spiele',fApp:'Apps',fWeb:'Web',fApple:'Apple-Geräte',fDev:'Demnächst',
       game:'Spiel',app:'App',web:'Web-App',inDev:'In Entwicklung',neu:'Neu',open:'Im Browser öffnen',site:'Website',privacy:'Datenschutz',
-      techTitle:'Technik',techText:'Für jede Plattform das passende Werkzeug – nativ, wo es zählt.',techAndroid:'Kotlin und Jetpack Compose mit Material 3 für die Apps.',techWin:'Desktop-Apps mit Electron und Compose Desktop, Setup und Portable.',techGamesH:'Spiele',techGames:'Unity für Android, iPhone und Windows aus einem Projekt.',techWeb:'Web-Apps und Landingpages, gehostet auf GitHub Pages und Vercel.',
+      techTitle:'Technik',techText:'Für jede Plattform das passende Werkzeug – nativ, wo es zählt.',techAndroid:'Kotlin und Jetpack Compose mit Material 3 für die Apps.',techWin:'Apps für Windows, verfügbar im Microsoft Store.',techGamesH:'Spiele',techGames:'Unity für Android, iPhone und Windows aus einem Projekt.',techWeb:'Web-Apps und Landingpages, gehostet auf GitHub Pages und Vercel.',techAppleH:'Apple-Geräte',techApple:'Apps für iPhone und iPad im Apple App Store.',
       storeTitle:'Alle Apps an einem Ort.',storeText:'Im Flondy Store findest du jede App mit Beschreibung, Funktionen und den passenden Download-Links.',storeBtn:'Flondy Store öffnen',
       supTitle:'Entwickler unterstützen',supText:'Flondy Dev. ist eine Person. Alle Apps entstehen in der Freizeit, viele ohne Konto und ohne Cloud. Ein Danke-Kaffee hilft, dass es weitergeht.',supPaypal:'Danke-Kaffee (PayPal)',
       chTitle:'Kanäle',chText:'Neue Apps, Updates und Einblicke in die Entwicklung.',contactTitle:'Feedback, Fehler oder eine Idee?',contact:'Kontakt',
@@ -368,9 +371,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
       prev:'Previous page',next:'Next page',phone:'All Flondy apps as a home screen',page:'Page',swipe:'Swipe or use the arrows',
       factPlay:'apps on Google Play',factIos:'apps on the App Store',factDev:'new apps in progress',factYear:'first apps',
       projTitle:'Projects',projText:'Every app with a direct link to its store, website or browser version.',search:'Search …',viewList:'List',viewGrid:'Tiles',none:'No app matches your search.',
-      fAll:'All',fLive:'Live',fGame:'Games',fApp:'Apps',fWeb:'Web',fDev:'Coming soon',
+      fAll:'All',fLive:'Live',fAndroid:'Android',fWindows:'Windows',fGame:'Games',fApp:'Apps',fWeb:'Web',fApple:'Apple devices',fDev:'Coming soon',
       game:'Game',app:'App',web:'Web app',inDev:'In development',neu:'New',open:'Open in browser',site:'Website',privacy:'Privacy',
-      techTitle:'Tech',techText:'The right tool for every platform – native where it matters.',techAndroid:'Kotlin and Jetpack Compose with Material 3 for the apps.',techWin:'Desktop apps with Electron and Compose Desktop, installer and portable.',techGamesH:'Games',techGames:'Unity for Android, iPhone and Windows from one project.',techWeb:'Web apps and landing pages, hosted on GitHub Pages and Vercel.',
+      techTitle:'Tech',techText:'The right tool for every platform – native where it matters.',techAndroid:'Kotlin and Jetpack Compose with Material 3 for the apps.',techWin:'Apps for Windows, available on the Microsoft Store.',techGamesH:'Games',techGames:'Unity for Android, iPhone and Windows from one project.',techWeb:'Web apps and landing pages, hosted on GitHub Pages and Vercel.',techAppleH:'Apple devices',techApple:'Apps for iPhone and iPad on the Apple App Store.',
       storeTitle:'All apps in one place.',storeText:'The Flondy Store lists every app with description, features and download links.',storeBtn:'Open Flondy Store',
       supTitle:'Support the developer',supText:'Flondy Dev. is one person. All apps are made in spare time, many without accounts or cloud. A thank-you coffee helps keep it going.',supPaypal:'Thank-you coffee (PayPal)',
       chTitle:'Channels',chText:'New apps, updates and a look behind the scenes.',contactTitle:'Feedback, a bug or an idea?',contact:'Contact',
@@ -430,6 +433,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
     const l = [];
     if (a.play) l.push(`<a class="pri" href="${a.play}" target="_blank" rel="noopener">Google Play</a>`);
     if (a.ios) l.push(`<a class="pri" href="${a.ios}" target="_blank" rel="noopener">App Store</a>`);
+    if (a.ms) l.push(`<a class="pri" href="${a.ms}" target="_blank" rel="noopener">Microsoft Store</a>`);
     if (a.web) l.push(`<a class="pri" href="${a.web}" target="_blank" rel="noopener">${T.open}</a>`);
     if (a.landing) l.push(`<a href="${a.landing}" target="_blank" rel="noopener">${T.site}</a>`);
     if (a.privacy) l.push(`<a href="${a.privacy}" target="_blank" rel="noopener">${T.privacy}</a>`);
@@ -444,7 +448,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
         <div class="go">${links(a)}</div></div>
       <p>${esc(tx(a,'tagline'))}${tx(a,'note') ? ' ' + esc(tx(a,'note')) : ''}</p>
     </li>`).join('');
-  const FIL = [['all',T.fAll,()=>true],['live',T.fLive,a=>a.status==='live'],['game',T.fGame,a=>a.type==='game'],['app',T.fApp,a=>a.type==='app'],['web',T.fWeb,a=>a.status==='web'],['dev',T.fDev,a=>a.status==='dev']];
+  const FIL = [['all',T.fAll,()=>true],['live',T.fLive,a=>a.status==='live'],['android',T.fAndroid,a=>!!a.play],['windows',T.fWindows,a=>!!a.ms],['game',T.fGame,a=>a.type==='game'],['web',T.fWeb,a=>!!a.web],['apple',T.fApple,a=>!!a.ios],['app',T.fApp,a=>a.type==='app'],['dev',T.fDev,a=>a.status==='dev']];
   let fil = 'all';
   $('#filters').innerHTML = FIL.map(([k,l,f]) => `<button class="f" type="button" data-f="${k}" aria-pressed="${k===fil}">${l}<span>${list.filter(f).length}</span></button>`).join('');
   function apply(){
