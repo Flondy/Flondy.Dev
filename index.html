@@ -49,7 +49,8 @@ img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+:root{--rand:clamp(16px,2.6vw,72px)} /* am PC immer die ganze Breite, kein max-width um den Inhalt */
+.wrap{width:calc(100% - 2*var(--rand));margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* nav */
@@ -96,7 +97,7 @@ button{font:inherit;color:inherit}
 .track{display:flex;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .page{flex:0 0 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:min-content;gap:12px 8px;padding:2px 4px;align-content:start}
 .page a{min-width:0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#eaf6e8;font:600 10px/1.15 var(--body);text-align:center}
-.page img{width:100%;aspect-ratio:1;border-radius:24%;box-shadow:0 6px 14px -6px rgb(0 0 0 / .8);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.page img{width:100%;height:auto;aspect-ratio:1;border-radius:24%;box-shadow:0 6px 14px -6px rgb(0 0 0 / .8);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .page a:hover img,.page a:focus-visible img{transform:scale(1.1);box-shadow:0 0 18px -2px var(--neon)}
 .page span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .page.pop a{animation:popin .5s cubic-bezier(.2,.9,.25,1.3) both;animation-delay:calc(var(--i) * 28ms)}
@@ -131,30 +132,8 @@ section.s{padding:80px 0 0}
 .f span{opacity:.65;margin-left:4px;font-weight:600}
 .f[aria-pressed="true"]{background:var(--neon);color:var(--on-neon);border-color:var(--neon);box-shadow:var(--glow)}
 .q{flex:1 1 220px;min-width:0;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 16px;font:500 15px var(--body)}
-.view{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.view button{border:0;background:transparent;padding:8px 12px;cursor:pointer;color:var(--soft);font-weight:700;font-size:13px}
-.view button[aria-pressed="true"]{background:var(--raise);color:var(--ink)}
-
-/* project list / grid */
-.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.p{display:grid;grid-template-columns:76px minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
-.p img{width:76px;height:76px;border-radius:18px}
-.p h3{margin:0;font:700 19px/1.2 var(--display);letter-spacing:-.02em}
-.p .kind{color:var(--soft);font-size:14px;font-weight:600;margin-top:4px}
-.p p{margin:0;color:var(--soft);font-size:16px}
-.p .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.go a{font-size:13.5px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:9px;background:var(--raise);border:1px solid transparent}
-.go a:hover{border-color:var(--neon)}
-.go a.pri{background:var(--neon);color:var(--on-neon)}
-.plist.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;border-top:0}
-.plist.grid .p{grid-template-columns:60px minmax(0,1fr);align-items:start;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--panel)}
-.plist.grid .p img{width:60px;height:60px;border-radius:15px}
-.plist.grid .p > p{grid-column:1/-1;font-size:15px}
-.p.flash{animation:flash 1.4s ease-out}
-@keyframes flash{0%{background:color-mix(in srgb,var(--neon) 18%,transparent)}100%{background:transparent}}
-.state{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;border:1px dashed var(--soft);color:var(--soft);font-family:var(--body);letter-spacing:0}
-.state.new{border:0;background:var(--neon);color:var(--on-neon)}
 .none{color:var(--soft);padding:24px 0}
+:root{--fv-scale:.84}
 
 /* stack */
 .stack{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
@@ -175,9 +154,10 @@ section.s{padding:80px 0 0}
 .support .acts{position:relative;z-index:1}
 
 /* channels */
-.ch{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .ch a{display:flex;flex-direction:column;gap:2px;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
-.ch a:hover{border-color:var(--neon);box-shadow:var(--glow)}
+.ch a{transition:transform .25s,box-shadow .25s,border-color .25s}
+.ch a:hover{border-color:var(--neon);box-shadow:var(--glow);transform:translateY(-4px)}
 .ch svg{width:22px;height:22px;margin-bottom:12px;color:var(--neon-ink)}
 .ch b{font-size:15px}
 .ch span{color:var(--soft);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -191,16 +171,33 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
 .ft nav{display:flex;gap:16px;flex-wrap:wrap}
 .ft a{text-decoration:none}.ft a:hover{color:var(--ink)}
 
+/* PC: ganze Breite, Cover-Fächer hinter dem Handy */
+.fan{display:none}
+@media (min-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3vw;min-height:min(900px,calc(100vh - 150px));padding:34px 0 44px}
+  .hero h1{font-size:clamp(46px,4.7vw,124px);max-width:none}
+  .hero p{font-size:clamp(19px,1.15vw,27px);max-width:52ch}
+  .hero .pagehint{font-size:14px}
+  .hero .stage{justify-self:stretch;justify-content:center;isolation:isolate}
+  .phone{width:min(400px,24vw,calc((100vh - 262px)*.486))}
+  .fan{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .fan button{position:absolute;left:50%;top:50%;width:clamp(130px,10.6vw,270px);aspect-ratio:2/3;margin:calc(clamp(130px,10.6vw,270px)*-.75) 0 0 calc(clamp(130px,10.6vw,270px)*-.5);padding:0;border:0;border-radius:18px;background:none;cursor:pointer;pointer-events:auto;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s;box-shadow:0 0 0 2px var(--cl,#fff),0 0 40px -4px var(--c),0 30px 50px -20px #000}
+  .fan button img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  .fan button:hover{transform:translate(var(--x),calc(var(--y) - 16px)) rotate(var(--r)) scale(calc(var(--s) + .05));filter:brightness(1.15);z-index:3}
+  :root[data-fx="on"] .fan button{animation:schweben 6s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-1.3s)}
+  @keyframes schweben{to{translate:0 -14px}}
+  .store p{max-width:100ch}
+  .s-h p{max-width:90ch}
+  .contact h2{max-width:none}
+  main{overflow-x:clip}
+}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;padding-top:36px}
   .facts{grid-template-columns:1fr 1fr}
   .facts div:nth-child(2){border-right:0}
   .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .stack{grid-template-columns:1fr 1fr}
-  .ch{grid-template-columns:repeat(2,1fr)}
-  .p{grid-template-columns:60px 1fr;gap:14px}
-  .p img{width:60px;height:60px;border-radius:15px}
-  .p > p{grid-column:2}
+  .ch{grid-template-columns:repeat(2,minmax(0,1fr))}
   .store{grid-template-columns:1fr;padding:28px}
   .s-h{grid-template-columns:1fr}
 }
@@ -241,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
     <div>
       <img class="sign" src="https://flondy.github.io/app-store/icons/flondy-logo.webp" alt="Flondy Dev. Logo" width="120" height="120">
       <h1 id="h" data-i18n="heroTitle">Apps und Spiele, die man gern wieder öffnet.</h1>
-      <p data-i18n="heroText">Seit 2014 entstehen hier Apps und Spiele, seit 2019 als Flondy Dev. – für Android, das iPhone, Windows und den Browser, vom Liebestest bis zum Endless Runner.</p>
+      <p data-i18n="heroText">Seit 2014 entstehen hier Apps und Spiele, seit 2019 als Flondy Dev., für Android, das iPhone, Windows und den Browser, vom Liebestest bis zum Endless Runner.</p>
       <div class="acts">
         <a class="b main" href="#projekte" data-i18n="heroAll">Alle Projekte ansehen</a>
         <a class="b" href="https://play.google.com/store/apps/dev?id=6892475632884505831" target="_blank" rel="noopener">
@@ -249,6 +246,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
       </div>
     </div>
     <div class="stage">
+      <div class="fan" id="fan"></div>
       <button class="arrow prev" type="button" id="prev" aria-label="Vorherige Seite" data-i18n-aria="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="phone" role="region" aria-roledescription="Karussell" aria-label="Alle Flondy-Apps als Startbildschirm" data-i18n-aria="phone">
         <div class="screen">
@@ -268,27 +266,27 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
     </div>
   </section>
 
-  <div class="wrap facts" aria-label="Flondy in Zahlen">
+  <div class="wrap"><div class="facts" aria-label="Flondy in Zahlen">
     <div><strong id="f-play">30</strong><span data-i18n="factPlay">Apps bei Google Play</span></div>
     <div><strong id="f-ios">5</strong><span data-i18n="factIos">Apps im App Store</span></div>
     <div><strong id="f-dev">2</strong><span data-i18n="factDev">Neue Apps in Arbeit</span></div>
     <div><strong>2014</strong><span data-i18n="factYear">erste Apps</span></div>
-  </div>
+  </div></div>
 
   <section class="s wrap" id="projekte" aria-labelledby="h-p">
     <div class="s-h"><div><h2 id="h-p" data-i18n="projTitle">Projekte</h2><p data-i18n="projText">Jede App mit direktem Link in den Store, zur eigenen Website oder in den Browser.</p></div></div>
     <div class="tool-row">
       <div class="filters" id="filters" role="group" aria-label="Projekte filtern"></div>
       <input class="q" id="q" type="search" placeholder="Suchen …" data-i18n-ph="search" aria-label="Projekte durchsuchen">
-      <div class="view" role="group" aria-label="Ansicht"><button type="button" data-view="list" aria-pressed="false" data-i18n="viewList">Liste</button><button type="button" data-view="grid" aria-pressed="true" data-i18n="viewGrid">Kacheln</button></div>
     </div>
-    <ul class="plist grid" id="plist"></ul>
+    <div id="viewbar"></div>
+    <div id="plist"></div>
     <p class="none" id="none" hidden data-i18n="none">Keine App passt zur Suche.</p>
   </section>
 
   <section class="s wrap" id="technik" aria-labelledby="h-t">
-    <div class="s-h"><div><h2 id="h-t" data-i18n="techTitle">Technik</h2><p data-i18n="techText">Für jede Plattform das passende Werkzeug – nativ, wo es zählt.</p></div></div>
-    <div class="stack">
+    <div class="s-h"><div><h2 id="h-t" data-i18n="techTitle">Technik</h2><p data-i18n="techText">Für jede Plattform das passende Werkzeug, nativ, wo es zählt.</p></div></div>
+    <div class="stack fv-panel">
       <a href="https://flondy.github.io/app-store/?platform=android"><span class="ic" data-ic="app-vault,check-your-love,medtracker-pro"></span><h3>Android</h3><p data-i18n="techAndroid">Kotlin und Jetpack Compose mit Material 3 für die Apps.</p></a>
       <a href="https://flondy.github.io/app-store/?platform=windows"><span class="ic" data-ic="lingo,live-wallpapers,snap-chronik,geburtstage"></span><h3>Windows</h3><p data-i18n="techWin">Apps für Windows, verfügbar im Microsoft Store.</p></a>
       <a href="https://flondy.github.io/app-store/?platform=games"><span class="ic" data-ic="drop-it,wembi,metro-dash,basketball-pro"></span><h3 data-i18n="techGamesH">Spiele</h3><p data-i18n="techGames">Unity für Android, iPhone und Windows aus einem Projekt.</p></a>
@@ -298,11 +296,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   </section>
 
   <div class="wrap">
-    <aside class="store" aria-labelledby="h-s">
+    <aside class="store fv-panel" aria-labelledby="h-s">
       <div><h2 id="h-s" data-i18n="storeTitle">Alle Apps an einem Ort.</h2><p data-i18n="storeText">Im Flondy Store findest du jede App mit Beschreibung, Funktionen und den passenden Download-Links.</p></div>
       <a class="b main" href="https://flondy.github.io/app-store/" data-i18n="storeBtn">Flondy Store öffnen</a>
     </aside>
-    <aside class="store support" id="unterstuetzen" aria-labelledby="h-u">
+    <aside class="store support fv-panel" id="unterstuetzen" aria-labelledby="h-u">
       <div><h2 id="h-u" data-i18n="supTitle">Entwickler unterstützen</h2><p data-i18n="supText">Flondy Dev. ist eine Person. Alle Apps entstehen in der Freizeit, viele ohne Konto und ohne Cloud. Ein Danke-Kaffee hilft, dass es weitergeht.</p></div>
       <div class="acts">
         <a class="b main" href="https://www.paypal.com/paypalme/MSingle72" target="_blank" rel="noopener">☕ <span data-i18n="supPaypal">Danke-Kaffee (PayPal)</span></a>
@@ -347,6 +345,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
 
 <script src="https://flondy.github.io/app-store/apps.js"></script>
 <script src="https://flondy.github.io/app-store/flondy-ui.js"></script>
+<script src="https://flondy.github.io/app-store/flondy-views.js?v=1"></script>
 <script>
 (() => {
   const D = window.FLONDY, apps = D.apps, UI = window.FlondyUI;
@@ -355,25 +354,25 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   const L = UI ? UI.lang() : 'de';
   const T = {
     de:{navMain:'Hauptnavigation',navProjects:'Projekte',navTech:'Technik',navSupport:'Unterstützen',navChannels:'Kanäle',skin:'Design wählen',mode:'Hell oder dunkel',
-      heroTitle:'Apps und Spiele, die man gern wieder öffnet.',heroText:'Seit 2014 entstehen hier Apps und Spiele, seit 2019 als Flondy Dev. – für Android, das iPhone, Windows und den Browser, vom Liebestest bis zum Endless Runner.',heroAll:'Alle Projekte ansehen',
+      heroTitle:'Apps und Spiele, die man gern wieder öffnet.',heroText:'Seit 2014 entstehen hier Apps und Spiele, seit 2019 als Flondy Dev., für Android, das iPhone, Windows und den Browser, vom Liebestest bis zum Endless Runner.',heroAll:'Alle Projekte ansehen',
       prev:'Vorherige Seite',next:'Nächste Seite',phone:'Alle Flondy-Apps als Startbildschirm',page:'Seite',swipe:'Wischen oder Pfeile nutzen',
       factPlay:'Apps bei Google Play',factIos:'Apps im App Store',factDev:'Neue Apps in Arbeit',factYear:'erste Apps',
       projTitle:'Projekte',projText:'Jede App mit direktem Link in den Store, zur eigenen Website oder in den Browser.',search:'Suchen …',viewList:'Liste',viewGrid:'Kacheln',none:'Keine App passt zur Suche.',
       fAll:'Alle',fLive:'Live',fAndroid:'Android',fWindows:'Windows',fGame:'Spiele',fApp:'Apps',fWeb:'Web',fApple:'Apple-Geräte',fDev:'Demnächst',
       game:'Spiel',app:'App',web:'Web-App',inDev:'In Entwicklung',neu:'Neu',open:'Im Browser öffnen',site:'Website',privacy:'Datenschutz',
-      techTitle:'Technik',techText:'Für jede Plattform das passende Werkzeug – nativ, wo es zählt.',techAndroid:'Kotlin und Jetpack Compose mit Material 3 für die Apps.',techWin:'Apps für Windows, verfügbar im Microsoft Store.',techGamesH:'Spiele',techGames:'Unity für Android, iPhone und Windows aus einem Projekt.',techWeb:'Web-Apps und Landingpages, gehostet auf GitHub Pages und Vercel.',techAppleH:'Apple-Geräte',techApple:'Apps für iPhone und iPad im Apple App Store.',
+      techTitle:'Technik',techText:'Für jede Plattform das passende Werkzeug, nativ, wo es zählt.',techAndroid:'Kotlin und Jetpack Compose mit Material 3 für die Apps.',techWin:'Apps für Windows, verfügbar im Microsoft Store.',techGamesH:'Spiele',techGames:'Unity für Android, iPhone und Windows aus einem Projekt.',techWeb:'Web-Apps und Landingpages, gehostet auf GitHub Pages und Vercel.',techAppleH:'Apple-Geräte',techApple:'Apps für iPhone und iPad im Apple App Store.',
       storeTitle:'Alle Apps an einem Ort.',storeText:'Im Flondy Store findest du jede App mit Beschreibung, Funktionen und den passenden Download-Links.',storeBtn:'Flondy Store öffnen',
       supTitle:'Entwickler unterstützen',supText:'Flondy Dev. ist eine Person. Alle Apps entstehen in der Freizeit, viele ohne Konto und ohne Cloud. Ein Danke-Kaffee hilft, dass es weitergeht.',supPaypal:'Danke-Kaffee (PayPal)',
       chTitle:'Kanäle',chText:'Neue Apps, Updates und Einblicke in die Entwicklung.',contactTitle:'Feedback, Fehler oder eine Idee?',contact:'Kontakt',
       footDonate:'Spenden (PayPal)',footDownloads:'Downloads (Wix)',footImprint:'Impressum',footTerms:'Nutzungsbedingungen',footPrivacy:'Datenschutz'},
     en:{navMain:'Main navigation',navProjects:'Projects',navTech:'Tech',navSupport:'Support',navChannels:'Channels',skin:'Choose a design',mode:'Light or dark',
-      heroTitle:'Apps and games you’ll want to open again.',heroText:'Apps and games since 2014, as Flondy Dev. since 2019 – for Android, iPhone, Windows and the browser, from a love test to an endless runner.',heroAll:'See all projects',
+      heroTitle:'Apps and games you’ll want to open again.',heroText:'Apps and games since 2014, as Flondy Dev. since 2019, for Android, iPhone, Windows and the browser, from a love test to an endless runner.',heroAll:'See all projects',
       prev:'Previous page',next:'Next page',phone:'All Flondy apps as a home screen',page:'Page',swipe:'Swipe or use the arrows',
       factPlay:'apps on Google Play',factIos:'apps on the App Store',factDev:'new apps in progress',factYear:'first apps',
       projTitle:'Projects',projText:'Every app with a direct link to its store, website or browser version.',search:'Search …',viewList:'List',viewGrid:'Tiles',none:'No app matches your search.',
       fAll:'All',fLive:'Live',fAndroid:'Android',fWindows:'Windows',fGame:'Games',fApp:'Apps',fWeb:'Web',fApple:'Apple devices',fDev:'Coming soon',
       game:'Game',app:'App',web:'Web app',inDev:'In development',neu:'New',open:'Open in browser',site:'Website',privacy:'Privacy',
-      techTitle:'Tech',techText:'The right tool for every platform – native where it matters.',techAndroid:'Kotlin and Jetpack Compose with Material 3 for the apps.',techWin:'Apps for Windows, available on the Microsoft Store.',techGamesH:'Games',techGames:'Unity for Android, iPhone and Windows from one project.',techWeb:'Web apps and landing pages, hosted on GitHub Pages and Vercel.',techAppleH:'Apple devices',techApple:'Apps for iPhone and iPad on the Apple App Store.',
+      techTitle:'Tech',techText:'The right tool for every platform, native where it matters.',techAndroid:'Kotlin and Jetpack Compose with Material 3 for the apps.',techWin:'Apps for Windows, available on the Microsoft Store.',techGamesH:'Games',techGames:'Unity for Android, iPhone and Windows from one project.',techWeb:'Web apps and landing pages, hosted on GitHub Pages and Vercel.',techAppleH:'Apple devices',techApple:'Apps for iPhone and iPad on the Apple App Store.',
       storeTitle:'All apps in one place.',storeText:'The Flondy Store lists every app with description, features and download links.',storeBtn:'Open Flondy Store',
       supTitle:'Support the developer',supText:'Flondy Dev. is one person. All apps are made in spare time, many without accounts or cloud. A thank-you coffee helps keep it going.',supPaypal:'Thank-you coffee (PayPal)',
       chTitle:'Channels',chText:'New apps, updates and a look behind the scenes.',contactTitle:'Feedback, a bug or an idea?',contact:'Contact',
@@ -403,7 +402,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   const PER = 20, pagesN = Math.ceil(list.length / PER);
   let page = 0;
   $('#track').innerHTML = Array.from({length: pagesN}, (_, p) => `<div class="page" role="group" aria-roledescription="${T.page}" aria-label="${T.page} ${p+1}/${pagesN}">` +
-    list.slice(p*PER, p*PER+PER).map((a, i) => `<a href="#p-${a.id}" data-jump="${a.id}" style="--i:${i}"><img src="${iconOf(a)}" alt="" width="64" height="64" loading="lazy"><span>${esc(a.name)}</span></a>`).join('') + '</div>').join('');
+    list.slice(p*PER, p*PER+PER).map((a, i) => `<a href="#app=${a.id}" data-jump="${a.id}" style="--i:${i}"><img src="${iconOf(a)}" alt="" width="64" height="64" loading="lazy"><span>${esc(a.name)}</span></a>`).join('') + '</div>').join('');
   $('#dots').innerHTML = Array.from({length: pagesN}, (_, p) => `<button type="button" role="tab" aria-label="${T.page} ${p+1}" data-p="${p}"></button>`).join('');
   const pages = [...document.querySelectorAll('.page')], dots = [...document.querySelectorAll('#dots button')];
   function go(n, anim = true){
@@ -429,46 +428,28 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   clock(); setInterval(clock, 30000);
 
   /* ---------- Projekte ---------- */
-  function links(a){
-    const l = [];
-    if (a.play) l.push(`<a class="pri" href="${a.play}" target="_blank" rel="noopener">Google Play</a>`);
-    if (a.ios) l.push(`<a class="pri" href="${a.ios}" target="_blank" rel="noopener">App Store</a>`);
-    if (a.ms) l.push(`<a class="pri" href="${a.ms}" target="_blank" rel="noopener">Microsoft Store</a>`);
-    if (a.web) l.push(`<a class="pri" href="${a.web}" target="_blank" rel="noopener">${T.open}</a>`);
-    if (a.landing) l.push(`<a href="${a.landing}" target="_blank" rel="noopener">${T.site}</a>`);
-    if (a.privacy) l.push(`<a href="${a.privacy}" target="_blank" rel="noopener">${T.privacy}</a>`);
-    return l.join('');
-  }
   const cat = a => L === 'en' && a.en && a.en.category ? a.en.category : a.category;
-  $('#plist').innerHTML = list.map(a => `
-    <li class="p" id="p-${a.id}" data-type="${a.type}" data-status="${a.status}" data-q="${esc([a.name, a.full, tx(a,'tagline'), cat(a)].join(' ').toLowerCase())}">
-      <img src="${iconOf(a)}" alt="${esc(a.name)} App-Icon" width="76" height="76" loading="lazy">
-      <div><h3>${esc(a.full)}${a.status==='dev'?`<span class="state">${T.inDev}</span>`:''}${isNew(a)?`<span class="state new">${T.neu}</span>`:''}</h3>
-        <div class="kind">${T[a.type]} · ${esc(cat(a))}</div>
-        <div class="go">${links(a)}</div></div>
-      <p>${esc(tx(a,'tagline'))}${tx(a,'note') ? ' ' + esc(tx(a,'note')) : ''}</p>
-    </li>`).join('');
+  const views = window.FlondyViews.create({bar:'#viewbar', box:'#plist', page:'dev', lang:L, apps, tx, cat,
+    vars:{bg:'--bg', panel:'--panel', fg:'--ink', soft:'--soft', line:'--line', brand:'--neon', ink:'--neon-ink', on:'--on-neon', display:'--display', body:'--body', rand:'--rand'}});
   const FIL = [['all',T.fAll,()=>true],['live',T.fLive,a=>a.status==='live'],['android',T.fAndroid,a=>!!a.play],['windows',T.fWindows,a=>!!a.ms],['game',T.fGame,a=>a.type==='game'],['web',T.fWeb,a=>!!a.web],['apple',T.fApple,a=>!!a.ios],['app',T.fApp,a=>a.type==='app'],['dev',T.fDev,a=>a.status==='dev']];
   let fil = 'all';
   $('#filters').innerHTML = FIL.map(([k,l,f]) => `<button class="f" type="button" data-f="${k}" aria-pressed="${k===fil}">${l}<span>${list.filter(f).length}</span></button>`).join('');
   function apply(){
-    const q = $('#q').value.trim().toLowerCase(), f = FIL.find(x => x[0] === fil)[2]; let n = 0;
-    document.querySelectorAll('.p').forEach(li => { const a = apps.find(x => 'p-' + x.id === li.id); const ok = f(a) && (!q || li.dataset.q.includes(q)); li.hidden = !ok; if (ok) n++; });
-    $('#none').hidden = n > 0;
+    const q = $('#q').value.trim().toLowerCase(), f = FIL.find(x => x[0] === fil)[2];
+    const hits = list.filter(a => f(a) && (!q || [a.name, a.full, tx(a,'tagline'), cat(a), tx(a,'about')].join(' ').toLowerCase().includes(q)));
+    views.set([{apps: hits}]); $('#none').hidden = hits.length > 0;
   }
   $('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; fil = b.dataset.f; document.querySelectorAll('.f').forEach(x => x.setAttribute('aria-pressed', String(x === b))); apply(); });
   $('#q').addEventListener('input', apply);
-  let view = 'grid'; try { view = localStorage.getItem('flondy-dev-view') || 'grid'; } catch (e) {}
-  const setView = v => { view = v; $('#plist').classList.toggle('grid', v === 'grid'); document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v))); try { localStorage.setItem('flondy-dev-view', v); } catch (e) {} };
-  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
-  setView(view);
+  apply();
 
-  document.addEventListener('click', e => {
-    const j = e.target.closest('[data-jump]'); if (!j) return;
-    const row = document.getElementById('p-' + j.dataset.jump);
-    fil = 'all'; $('#q').value = ''; document.querySelectorAll('.f').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === 'all'))); apply();
-    row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
-  });
+  // Cover-Fächer hinter dem Handy (nur am PC sichtbar)
+  const FAN = [['cinewave',-1.86,-.42,-15,.92],['app-vault',1.86,-.42,15,.92],['gx-launcher',-1.42,.3,-7,1],['riff',1.42,.3,7,1]];
+  $('#fan').innerHTML = FAN.map(([id,x,y,r,s], k) => { const a = apps.find(z => z.id === id); return a ? `<button type="button" class="fv-spark" data-jump="${id}" aria-label="${esc(a.full)} · Details" style="--c:${a.color};--x:calc(clamp(130px,10.6vw,270px)*${x});--y:calc(clamp(130px,10.6vw,270px)*${y});--r:${r}deg;--s:${s};--k:${k}"><img src="https://flondy.github.io/app-store/cover/covers/${id}.webp" alt="" draggable="false"></button>` : ''; }).join('');
+
+  // Tipp auf eine App im Handy öffnet ihre Detailkarte
+  document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); views.open(j.dataset.jump); });
+  views.hash();
 
   document.querySelectorAll('[data-ic]').forEach(el => {
     el.innerHTML = el.dataset.ic.split(',').map(id => `<img src="${iconOf(apps.find(x => x.id === id) || {id})}" alt="" width="36" height="36" loading="lazy">`).join('');
