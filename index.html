@@ -269,7 +269,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   <div class="wrap"><div class="facts" aria-label="Flondy in Zahlen">
     <div><strong id="f-play">30</strong><span data-i18n="factPlay">Apps bei Google Play</span></div>
     <div><strong id="f-ios">5</strong><span data-i18n="factIos">Apps im App Store</span></div>
-    <div><strong id="f-dev">2</strong><span data-i18n="factDev">Neue Apps in Arbeit</span></div>
+    <div><strong id="f-ms">21</strong><span data-i18n="factMs">Apps im Microsoft Store</span></div>
     <div><strong>2014</strong><span data-i18n="factYear">erste Apps</span></div>
   </div></div>
 
@@ -355,9 +355,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
     de:{navMain:'Hauptnavigation',navProjects:'Projekte',navTech:'Technik',navSupport:'Unterstützen',navChannels:'Kanäle',skin:'Design wählen',mode:'Hell oder dunkel',
       heroTitle:'Apps und Spiele, die man gern wieder öffnet.',heroText:'Seit 2014 entstehen hier Apps und Spiele, seit 2019 als Flondy Dev., für Android, das iPhone und Windows, vom Liebestest bis zum Endless Runner.',heroAll:'Alle Projekte ansehen',
       prev:'Vorherige Seite',next:'Nächste Seite',phone:'Alle Flondy-Apps als Startbildschirm',page:'Seite',swipe:'Wischen oder Pfeile nutzen',
-      factPlay:'Apps bei Google Play',factIos:'Apps im App Store',factDev:'Neue Apps in Arbeit',factYear:'erste Apps',
+      factPlay:'Apps bei Google Play',factIos:'Apps im App Store',factMs:'Apps im Microsoft Store',factYear:'erste Apps',
       projTitle:'Projekte',projText:'Jede App mit direktem Link in den Store und zur eigenen Website.',search:'Suchen …',viewList:'Liste',viewGrid:'Kacheln',none:'Keine App passt zur Suche.',
-      fAll:'Alle',fLive:'Live',fAndroid:'Android',fWindows:'Windows',fGame:'Spiele',fApp:'Apps',fApple:'Apple-Geräte',fDev:'Demnächst',
+      fAll:'Alle',fAndroid:'Android',fWindows:'Windows',fGame:'Spiele',fApp:'Apps',fApple:'Apple-Geräte',
       game:'Spiel',app:'App',web:'Web-App',inDev:'In Entwicklung',neu:'Neu',open:'Im Browser öffnen',site:'Website',privacy:'Datenschutz',
       techTitle:'Technik',techText:'Für jede Plattform das passende Werkzeug, nativ, wo es zählt.',techAndroid:'Kotlin und Jetpack Compose mit Material 3 für die Apps.',techWin:'Apps für Windows, verfügbar im Microsoft Store.',techGamesH:'Spiele',techGames:'Unity für Android, iPhone und Windows aus einem Projekt.',techAppleH:'Apple-Geräte',techApple:'Apps für iPhone und iPad im Apple App Store.',
       storeTitle:'Alle Apps an einem Ort.',storeText:'Im Flondy Store findest du jede App mit Beschreibung, Funktionen und den passenden Download-Links.',storeBtn:'Flondy Store öffnen',
@@ -367,9 +367,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
     en:{navMain:'Main navigation',navProjects:'Projects',navTech:'Tech',navSupport:'Support',navChannels:'Channels',skin:'Choose a design',mode:'Light or dark',
       heroTitle:'Apps and games you’ll want to open again.',heroText:'Apps and games since 2014, as Flondy Dev. since 2019, for Android, iPhone and Windows, from a love test to an endless runner.',heroAll:'See all projects',
       prev:'Previous page',next:'Next page',phone:'All Flondy apps as a home screen',page:'Page',swipe:'Swipe or use the arrows',
-      factPlay:'apps on Google Play',factIos:'apps on the App Store',factDev:'new apps in progress',factYear:'first apps',
+      factPlay:'apps on Google Play',factIos:'apps on the App Store',factMs:'apps on the Microsoft Store',factYear:'first apps',
       projTitle:'Projects',projText:'Every app with a direct link to its store and website.',search:'Search …',viewList:'List',viewGrid:'Tiles',none:'No app matches your search.',
-      fAll:'All',fLive:'Live',fAndroid:'Android',fWindows:'Windows',fGame:'Games',fApp:'Apps',fApple:'Apple devices',fDev:'Coming soon',
+      fAll:'All',fAndroid:'Android',fWindows:'Windows',fGame:'Games',fApp:'Apps',fApple:'Apple devices',
       game:'Game',app:'App',web:'Web app',inDev:'In development',neu:'New',open:'Open in browser',site:'Website',privacy:'Privacy',
       techTitle:'Tech',techText:'The right tool for every platform, native where it matters.',techAndroid:'Kotlin and Jetpack Compose with Material 3 for the apps.',techWin:'Apps for Windows, available on the Microsoft Store.',techGamesH:'Games',techGames:'Unity for Android, iPhone and Windows from one project.',techAppleH:'Apple devices',techApple:'Apps for iPhone and iPad on the Apple App Store.',
       storeTitle:'All apps in one place.',storeText:'The Flondy Store lists every app with description, features and download links.',storeBtn:'Open Flondy Store',
@@ -395,7 +395,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
 
   $('#f-play').textContent = apps.filter(a => a.play).length;
   $('#f-ios').textContent = apps.filter(a => a.ios).length;
-  $('#f-dev').textContent = apps.filter(a => a.status === 'dev').length;
+  $('#f-ms').textContent = apps.filter(a => a.ms).length;
 
   /* ---------- Handy mit Seiten ---------- */
   const PER = 20, pagesN = Math.ceil(list.length / PER);
@@ -430,7 +430,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);fo
   const cat = a => L === 'en' && a.en && a.en.category ? a.en.category : a.category;
   const views = window.FlondyViews.create({bar:'#viewbar', box:'#plist', page:'dev', lang:L, apps, tx, cat,
     vars:{bg:'--bg', panel:'--panel', fg:'--ink', soft:'--soft', line:'--line', brand:'--neon', ink:'--neon-ink', on:'--on-neon', display:'--display', body:'--body', rand:'--rand'}});
-  const FIL = [['all',T.fAll,()=>true],['live',T.fLive,a=>a.status==='live'],['android',T.fAndroid,a=>!!a.play],['windows',T.fWindows,a=>!!a.ms],['game',T.fGame,a=>a.type==='game'],['apple',T.fApple,a=>!!a.ios],['app',T.fApp,a=>a.type==='app'],['dev',T.fDev,a=>a.status==='dev']];
+  const FIL = [['all',T.fAll,()=>true],['android',T.fAndroid,a=>!!a.play],['windows',T.fWindows,a=>!!a.ms],['game',T.fGame,a=>a.type==='game'],['apple',T.fApple,a=>!!a.ios],['app',T.fApp,a=>a.type==='app']];
   let fil = 'all';
   $('#filters').innerHTML = FIL.map(([k,l,f]) => `<button class="f" type="button" data-f="${k}" aria-pressed="${k===fil}">${l}<span>${list.filter(f).length}</span></button>`).join('');
   function apply(){
